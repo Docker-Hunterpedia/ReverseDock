@@ -136,7 +136,7 @@ subtle = "2.6.1"
 # Linux 5.6+; 4.0.3 released 2026-08-20), `Range` parsing (0.4.2 released 2024-11-28), and media
 # types (2.0.5, already built for rust-embed).
 cap-std = "4.0.3"
-http-range-header = "0.4.2"
+http-range-header = "1.1.0"
 # GeoIP (H-SEC-04, ADR-0031): MaxMind DB reader, ISC. 0.32.0 (2026-09-12) rather than 0.33.0
 # (2026-11-12, one day old on 2026-11-13, whose only change is newtype deserialization). Both have
 # the decoding resource limits added in 0.31. No `mmap` (the file is read into memory, no
