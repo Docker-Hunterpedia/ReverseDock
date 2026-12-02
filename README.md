@@ -9,6 +9,8 @@
 [![Status: v1.0 release candidate](https://img.shields.io/badge/status-v1.0%20Stable%20·%20release%20candidate-78716C.svg)](docs/07-roadmap.md)
 [![DCO](https://img.shields.io/badge/DCO-required-1C1917.svg)](CONTRIBUTING.md#branches-and-commits)
 
+**Links:** [Website](https://reversedock.oday-bakkour.com) · [Project page](https://oday-bakkour.com/projects/reversedock) · [Small-CPU benchmark write-up](https://oday-bakkour.com/blog/reversedock-small-cpu-performance) · [Why I built it](https://oday-bakkour.com/blog/reversedock-open-source-reverse-proxy)
+
 > One reverse proxy for a laptop, a VPS, a Docker Swarm, or a Kubernetes cluster.
 > Rust, built on [Cloudflare Pingora](https://github.com/cloudflare/pingora). 100 % free and open source (Apache-2.0). No account, no telemetry, no paid tier.
 
@@ -92,3 +94,7 @@ services:
 ## License
 
 [Apache-2.0](LICENSE). Free forever: no CLA, no open-core, no telemetry ([ADR-0005](docs/decisions/0005-license-apache2-dco.md)).
+
+---
+
+Built by [Oday Bakkour](https://oday-bakkour.com) · [More projects](https://oday-bakkour.com/projects)
