@@ -63,7 +63,7 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq musl-tools
       - name: Install the pinned toolchain and target
         run: rustup toolchain install && rustup target add "$TARGET"
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
@@ -73,7 +73,7 @@ jobs:
           pnpm --dir apps/dashboard build
       # cargo-auditable embeds the exact list of crates in the binary (a linker section, no
       # timestamps); the package job reads the SBOM back out of the binary with syft.
-      - uses: taiki-e/install-action@68a389c788b2cd04016ce8c80ee23b80d2ab3d68 # v2.88.1
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-auditable@0.7.7
       - name: Build
@@ -148,7 +148,7 @@ jobs:
       # cargo-auditable embedded; it never sees the source tree, the lockfiles, dev dependencies
       # or the Go and npm sources of the repository.
       - name: SBOM (SPDX) of the x86_64 Linux binary
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: unpack/rdock-${{ steps.version.outputs.version }}-x86_64-unknown-linux-musl
           format: spdx-json
@@ -156,7 +156,7 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: SBOM (SPDX) of the aarch64 Linux binary
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: unpack/rdock-${{ steps.version.outputs.version }}-aarch64-unknown-linux-musl
           format: spdx-json
@@ -164,7 +164,7 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - name: SBOM (SPDX) of the aarch64 macOS binary
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: unpack/rdock-${{ steps.version.outputs.version }}-aarch64-apple-darwin
           format: spdx-json
@@ -237,7 +237,7 @@ jobs:
         with:
           subject-path: dist/rdock-${{ needs.package.outputs.version }}-aarch64-apple-darwin.tar.gz
           sbom-path: dist/rdock-${{ needs.package.outputs.version }}-aarch64-apple-darwin.spdx.json
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign the checksums (keyless)
         run: cosign sign-blob --yes --bundle dist/SHA256SUMS.sigstore.json dist/SHA256SUMS
       - name: Create the GitHub release
@@ -299,7 +299,7 @@ jobs:
             tar -xzf "dist/rdock-${VERSION}-${target}.tar.gz" -C unpack
             install -D -m 0755 "unpack/rdock-${VERSION}-${target}/rdock" "image/${arch}/rdock"
           done
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         if: steps.exists.outputs.skip != 'true'
       - name: Build, push and sign
         if: steps.exists.outputs.skip != 'true'
@@ -351,7 +351,7 @@ jobs:
           done
       - name: SBOM (SPDX) of the linux/amd64 image
         if: steps.exists.outputs.skip != 'true'
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ steps.push.outputs.image }}@${{ steps.platforms.outputs.amd64 }}
           registry-username: ${{ github.actor }}
@@ -362,7 +362,7 @@ jobs:
           upload-release-assets: false
       - name: SBOM (SPDX) of the linux/arm64 image
         if: steps.exists.outputs.skip != 'true'
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           image: ${{ steps.push.outputs.image }}@${{ steps.platforms.outputs.arm64 }}
           registry-username: ${{ github.actor }}
